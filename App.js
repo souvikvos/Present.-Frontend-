@@ -24,8 +24,16 @@ export default function App() {
           component={OTPScreen} 
           options={{ headerShown: false }}
         />
-        <Stack.Screen name="UserDetails" component={UserDetailsScreen} />
-        <Stack.Screen name="StudentDashboard" component={StudentDashboard} />
+        <Stack.Screen 
+          name="UserDetails" 
+          component={UserDetailsScreen} 
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="StudentDashboard"
+          component={StudentDashboard}
+          options={{ headerShown: false }}
+        />
         <Stack.Screen name="TeacherDashboard" component={TeacherDashboard} />
       </Stack.Navigator>
     </NavigationContainer>

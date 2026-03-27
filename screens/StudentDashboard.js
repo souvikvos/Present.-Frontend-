@@ -120,6 +120,8 @@ export default function StudentDashboard({ route }) {
     return () => manager.stopDeviceScan();
   }, [view]);
 
+
+
   return (
     <View style={styles.container}>
       <View style={styles.tabHeader}>
@@ -177,6 +179,7 @@ export default function StudentDashboard({ route }) {
   );
 }
 
+// ─── Styles ─────────────────────────────────────────────────────────────
 const styles = StyleSheet.create({
   container: { flex: 1, padding: 25, backgroundColor: '#F8F9FA', marginTop: 30 },
   tabHeader: { flexDirection: 'row', backgroundColor: '#E5E5EA', borderRadius: 12, padding: 4, marginBottom: 25 },

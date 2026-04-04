@@ -6,7 +6,9 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import API_URL from '../config';
 import MeshGradient from '../components/MeshGradient';
+import SafeStorage from '../utils/storage';
 
 const { width, height } = Dimensions.get('window');
 
@@ -88,7 +90,7 @@ export default function UserDetailsScreen({ route, navigation }) {
         }
       };
 
-      const response = await fetch('http://10.43.242.77:3000/api/auth/register-profile', {
+      const response = await fetch(`${API_URL}/api/auth/register-profile`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
@@ -96,6 +98,7 @@ export default function UserDetailsScreen({ route, navigation }) {
 
       const data = await response.json();
       if (response.ok) {
+        await SafeStorage.setItem('userRole', role);
         if (role === 'teacher') {
           navigation.navigate('TeacherDashboard', { email });
         } else {
